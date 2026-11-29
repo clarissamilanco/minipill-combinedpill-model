@@ -51,13 +51,15 @@ There is no single "safe" hormone level, because the minipill only stops ovulati
 
 ## How to use
 
-Open the [live app](https://clarissamilanco.github.io/minipill-combinedpill-model/). It runs in any browser, on a phone or a computer; there's nothing to install. Blue is always the minipill, orange the combined pill. Hover over (or tap) any chart to read exact values.
+Open the [live app](https://clarissamilanco.github.io/minipill-combinedpill-model/). It runs in any browser, on a phone or a computer; there's nothing to install. Blue is always the minipill, orange the combined pill. Hover over (or tap) any chart to read exact values. The bar at the top jumps to each section and shows the BMI the charts are using; click the BMI to change it.
 
-1. **Body size.** Enter a weight and height (switch between kg, cm and lb, ft in at the left). The panel shows the BMI, how fast the model clears the hormones compared with normal BMI, and each hormone's half-life. Every chart tagged with a BMI below redraws to match. The default (60 kg, 166 cm, BMI 21.8) uses the drug labels' values unchanged.
-2. **One pill each.** Both hormones after a single pill, with the label's measured values as dots (mean ± SD). Switch between **Log** and **Linear** scales, and tick **One-compartment versions** off to hide the simpler models that miss the label peaks.
-3. **SHBG.** How the combined pill's estrogen raises SHBG over a pack, against the values measured in the Alesse study.
-4. **A month of pills.** 28 days of each pill. The shaded band is the combined pill's placebo week; open circles are Alesse measurements; the faint dashed line is the combined pill without the SHBG effect.
-5. **When a pill is late.** Drag the slider to make the day-15 pill 0–23.5 hours late, or use the buttons: *On time*, *3 h late*, *12 h late*, *1 pill missed*, *2 pills missed*. Each pill is shown as a percent of its own usual daily low (the dotted 100% line), so both fit one scale. Under the chart, **Lowest level** is how far each pill falls and **Extra time below usual low** is how long it stays under.
+1. **The headline.** The two cards at the top give the main result at normal BMI: how far each pill's hormone falls below its usual daily low when a pill is 3 hours late or missed.
+2. **When a pill is late.** Drag the slider to make the day-15 pill 0–23.5 hours late, or use the buttons: *On time*, *3 h late*, *12 h late*, *1 pill missed*, *2 pills missed*. Each pill is shown as a percent of its own usual daily low (the dotted 100% line), so both fit one scale. Under the chart, **Lowest level** is how far each pill falls and **Extra time below usual low** is how long it stays under.
+3. **Body size.** Enter a weight and height (switch between kg, cm and lb, ft in at the left). The panel shows the BMI, how fast the model clears the hormones compared with normal BMI, and each hormone's half-life. Every chart tagged with a BMI redraws to match. The default (60 kg, 166 cm, BMI 21.8) uses the drug labels' values unchanged.
+4. **How it works.** Three sections show where the numbers come from:
+    - **One pill each:** both hormones after a single pill, with the label's measured values as dots (mean ± SD). Switch between **Log** and **Linear** scales, and tick **One-compartment versions** off to hide the simpler models that miss the label peaks.
+    - **SHBG:** how the combined pill's estrogen raises SHBG over a pack, against the values measured in the Alesse study.
+    - **A month of pills:** 28 days of each pill. The shaded band is the combined pill's placebo week; open circles are Alesse measurements; the faint dashed line is the combined pill without the SHBG effect.
 
 **Things to try**
 

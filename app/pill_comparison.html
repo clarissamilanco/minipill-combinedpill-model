@@ -2,7 +2,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
 /* Layout: one reading column; every chart puts both pills on one axis (blue = minipill, orange = combined pill) */
 :root {
@@ -19,6 +19,9 @@
   --placebo: #eef0f3;
   --font-body: "Figtree", "Segoe UI", system-ui, -apple-system, sans-serif;
   --font-data: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --mini-tint: rgb(42 120 214 / 0.08);
+  --combo-tint: rgb(235 104 52 / 0.09);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -38,12 +41,13 @@ body {
   background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.55;
   padding-left: max(16px, env(safe-area-inset-left, 0px));
   padding-right: max(16px, env(safe-area-inset-right, 0px));
-  padding-block: 40px 56px;
+  padding-block: 0 56px;
 }
-main { max-width: 880px; margin: 0 auto; display: grid; gap: 40px; }
+main { max-width: 880px; margin: 32px auto 0; display: grid; gap: 64px; }
+section, header { scroll-margin-top: 72px; }
 h1, h2 { text-wrap: balance; margin: 0; }
-h1 { font-size: clamp(28px, 4.5vw, 38px); font-weight: 700; letter-spacing: -0.015em; line-height: 1.15; }
-h2 { font-size: 21px; font-weight: 650; letter-spacing: -0.005em; }
+h1 { font-family: var(--font-display); font-size: clamp(34px, 6vw, 52px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.05; }
+h2 { font-family: var(--font-display); font-size: 26px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.2; }
 p { margin: 0; max-width: 66ch; }
 b, strong { font-weight: 650; }
 .eyebrow { font-family: var(--font-data); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
@@ -133,6 +137,48 @@ tbody tr:last-child td { border-bottom: 0; }
 .step p { font-size: 14.5px; color: var(--ink-2); }
 .chain { font-family: var(--font-data); font-size: 13px; color: var(--ink); background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 12px 16px; overflow-x: auto; white-space: nowrap; }
 .chain b { color: var(--combo); font-weight: 500; }
+/* sticky nav */
+.topbar { position: sticky; top: 0; z-index: 10; margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--rule); }
+.topbar-in { max-width: 880px; margin: 0 auto; padding: 10px max(16px, env(safe-area-inset-left, 0px)); display: flex; align-items: center; gap: 8px 18px; }
+.brand { font-family: var(--font-display); font-weight: 700; font-size: 17px; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.navlinks { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; flex: 1 1 auto; min-width: 0; }
+.navlinks::-webkit-scrollbar { display: none; }
+.navlinks a { font-size: 13.5px; color: var(--ink-2); text-decoration: none; padding: 5px 10px; border-radius: 999px; white-space: nowrap; }
+.navlinks a:hover { color: var(--ink); background: var(--placebo); }
+.navlinks a[aria-current="true"] { color: var(--surface); background: var(--ink); }
+.nav-bmi { font-family: var(--font-data); font-size: 12px; color: var(--ink); text-decoration: none; border: 1px solid var(--rule); background: var(--surface); border-radius: 999px; padding: 4px 10px; white-space: nowrap; }
+.nav-bmi:hover { border-color: var(--ink-2); }
+a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+@media (max-width: 560px) { .brand { display: none; } }
+
+/* title area */
+.hero { display: grid; gap: 18px; padding-top: 24px; }
+.hero .lede { font-size: 18px; max-width: 60ch; }
+.result-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 6px; }
+.rcard { border-radius: 12px; padding: 16px 18px; display: grid; gap: 10px; border: 1px solid var(--rule); border-top-width: 4px; }
+.rcard.mini { background: var(--mini-tint); border-top-color: var(--mini); }
+.rcard.combo { background: var(--combo-tint); border-top-color: var(--combo); }
+.rcard h3 { margin: 0; font-size: 16px; font-weight: 650; }
+.rcard .drug { font-size: 13px; color: var(--ink-2); margin-top: -8px; }
+.rrow { display: flex; align-items: baseline; gap: 12px; }
+.rrow .rn { font-family: var(--font-display); font-size: 40px; font-weight: 700; line-height: 1; min-width: 3.2ch; font-variant-numeric: tabular-nums; }
+.rcard.mini .rn { color: var(--mini); }
+.rcard.combo .rn { color: var(--combo); }
+.rrow .rl { font-size: 14.5px; color: var(--ink-2); }
+.hero-note { font-size: 13.5px; color: var(--muted); max-width: none; }
+.hero-note a, .part a { color: var(--ink); }
+.cta { display: inline-block; margin-left: 6px; font-weight: 600; }
+@media (max-width: 560px) { .result-cards { grid-template-columns: 1fr; } .rrow .rn { font-size: 34px; } }
+
+/* section labels */
+.kicker { font-family: var(--font-data); font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.head-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.part { border-top: 2px solid var(--ink); padding-top: 18px; display: grid; gap: 6px; }
+.part h2 { font-size: 30px; }
+.part p { color: var(--ink-2); }
+a.bmi-badge { text-decoration: none; }
+a.bmi-badge:hover { border-color: var(--ink-2); color: var(--ink); }
+
 .body-inputs { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 20px; }
 [hidden] { display: none !important; }
 .field { display: grid; gap: 4px; }
@@ -150,15 +196,45 @@ footer p { max-width: 80ch; }
 
 @media (max-width: 560px) {
   .versus { grid-template-columns: 1fr; }
-  body { padding-block: 28px 40px; }
+  body { padding-block: 0 40px; }
+  main { margin-top: 20px; gap: 48px; }
 }
 </style>
 
+<nav class="topbar" aria-label="Sections">
+  <div class="topbar-in">
+    <a class="brand" href="#top">Minipill model</a>
+    <div class="navlinks">
+      <a href="#late">Late pill</a>
+      <a href="#body">Body size</a>
+      <a href="#single">One pill</a>
+      <a href="#shbg">SHBG</a>
+      <a href="#month">A month</a>
+    </div>
+    <a class="nav-bmi" href="#body" id="nav-bmi" title="Change weight and height">BMI 21.8</a>
+  </div>
+</nav>
+
 <main>
-  <header>
-    <div class="eyebrow">Norethindrone 0.35 mg vs. levonorgestrel 0.10 mg + ethinyl estradiol (Alesse)</div>
-    <h1>Minipill vs. combined pill</h1>
-    <p class="lede">Every model built so far, on the same charts: the minipill's norethindrone and the combined pill's levonorgestrel, each with its one- and two-compartment versions; how the combined pill's estrogen changes things through SHBG; a month of pills; and what a late pill does to each.</p>
+  <header class="hero" id="top">
+    <div class="eyebrow">A pharmacokinetic model · 02-120 final project</div>
+    <h1>Why is the minipill so strict?</h1>
+    <p class="lede">CDC counts a minipill taken more than 3 hours late as missed, while a combined pill can be up to 48 hours late. This model follows each pill's hormone in the blood to see why.</p>
+    <div class="result-cards">
+      <div class="rcard mini">
+        <h3>Minipill</h3>
+        <div class="drug">norethindrone 0.35 mg, every day</div>
+        <div class="rrow"><span class="rn">−23%</span><span class="rl">3 hours late</span></div>
+        <div class="rrow"><span class="rn">−88%</span><span class="rl">one pill missed</span></div>
+      </div>
+      <div class="rcard combo">
+        <h3>Combined pill</h3>
+        <div class="drug">levonorgestrel 0.10 mg + ethinyl estradiol (Alesse)</div>
+        <div class="rrow"><span class="rn">−4%</span><span class="rl">3 hours late</span></div>
+        <div class="rrow"><span class="rn">−28%</span><span class="rl">one pill missed</span></div>
+      </div>
+    </div>
+    <p class="hero-note">How far each pill's hormone falls below its own usual daily low, at normal BMI. <a class="cta" href="#late">Try it yourself ↓</a></p>
   </header>
 
   <section class="plain" aria-labelledby="h-plain">
@@ -171,124 +247,9 @@ footer p { max-width: 80ch; }
     </ul>
   </section>
 
-  <section aria-labelledby="h-body">
+  <section id="late" aria-labelledby="h-late">
     <div class="section-head">
-      <h2 id="h-body">Body size</h2>
-      <p class="say"><span class="tag">In plain words</span>In a study of women taking Alesse, levonorgestrel stayed in the body about twice as long in women with obesity as in women of normal weight. Enter a weight and height and every chart below changes to match.</p>
-    </div>
-    <div class="panel">
-      <div class="body-inputs">
-        <div class="seg" role="group" aria-label="Units">
-          <button type="button" id="u-metric" aria-pressed="true">kg, cm</button>
-          <button type="button" id="u-us" aria-pressed="false">lb, ft in</button>
-        </div>
-        <label class="field"><span>Weight</span>
-          <span class="inputs"><input type="number" id="wt" inputmode="decimal" min="30" max="350" step="1" value="60"> <span id="wt-unit">kg</span></span>
-        </label>
-        <div class="field" id="ht-metric"><span>Height</span>
-          <span class="inputs"><input type="number" id="ht-cm" inputmode="decimal" min="120" max="220" step="1" value="166" aria-label="Height in centimetres"> cm</span>
-        </div>
-        <div class="field" id="ht-us" hidden><span>Height</span>
-          <span class="inputs"><input type="number" id="ht-ft" inputmode="numeric" min="4" max="7" step="1" value="5" aria-label="Height, feet"> ft <input type="number" id="ht-in" inputmode="decimal" min="0" max="11.5" step="0.5" value="5.5" aria-label="Height, inches"> in</span>
-        </div>
-        <label class="field"><span class="sr">Weight slider</span>
-          <input type="range" id="wt-range" min="35" max="160" step="1" value="60" aria-label="Weight in kilograms">
-        </label>
-      </div>
-      <div class="body-stats">
-        <div class="vrow"><span class="k">BMI</span><span class="n" id="b-bmi">–</span></div>
-        <div class="vrow"><span class="k">Clearance vs. normal BMI</span><span class="n" id="b-cl">–</span></div>
-        <div class="vrow"><span class="k">Levonorgestrel half-life (34 h at normal BMI)</span><span class="n" id="b-lng">–</span></div>
-        <div class="vrow"><span class="k">Norethindrone half-life (7.8 h normal; assumed)</span><span class="n" id="b-net">–</span></div>
-      </div>
-      <p class="summary" id="b-say"></p>
-    </div>
-    <div class="explain">
-      <div class="step"><h3>What was measured</h3><p>Edelman et al. (2009) gave Alesse to 10 women of normal BMI (mean 21.9) and 10 with obesity (mean 37.3). Levonorgestrel's half-life was 25.6 h vs. 52.1 h, with no difference in volume of distribution or SHBG. Same volume and twice the half-life means the body cleared it about half as fast.</p></div>
-      <div class="step"><h3>What the model does</h3><p>Clearance is normal up to BMI 21.9, falls smoothly to 49% at 37.3, and stays there above it (the heaviest women in the study looked like the rest of the obese group). Only the removal rate changes; absorption and volumes don't.</p></div>
-      <div class="step"><h3>What's assumed</h3><p>Only two groups were measured, so the in-between curve is a guess. <b>No one has measured this for norethindrone</b>; the minipill gets the same change as an untested assumption. The label studies are taken to be normal-BMI women.</p></div>
-    </div>
-    <p class="callout">What this model can and can't say: slower clearance means levels stay higher, so in the model a higher BMI makes a late pill dip <em>less</em> for both pills. Edelman's concern was different: obese women took about twice as long to reach steady levels at the start of each pack, and had a lower first-day peak (1.9 vs. 2.5 ng/mL, not statistically significant). Slower clearance alone can't produce a lower peak, so whatever caused it isn't in this model.</p>
-  </section>
-
-  <section aria-labelledby="h-single">
-    <div class="section-head">
-      <span class="bmi-badge" data-bmi-badge></span>
-      <h2 id="h-single">One pill each</h2>
-      <p class="say"><span class="tag">In plain words</span>Both rise fast. A day later, norethindrone is down to about 3% of its peak; levonorgestrel is still at about 12%, and still there two days later.</p>
-      <p>Both drugs in ng/mL after a single pill, with each label's measured peak (and norethindrone's 24 h level). The dashed lines are the one-compartment versions; both miss the label peak badly, which is why each drug has a second compartment.</p>
-    </div>
-    <div class="panel">
-      <div class="toolbar">
-        <div class="legend">
-          <span><svg width="22" height="10" aria-hidden="true"><line x1="1" y1="5" x2="21" y2="5" stroke="var(--mini)" stroke-width="2.5" stroke-linecap="round"/></svg>Norethindrone (minipill)</span>
-          <span><svg width="22" height="10" aria-hidden="true"><line x1="1" y1="5" x2="21" y2="5" stroke="var(--combo)" stroke-width="2.5" stroke-linecap="round"/></svg>Levonorgestrel (combined)</span>
-          <span><svg width="22" height="10" aria-hidden="true"><line x1="1" y1="5" x2="21" y2="5" stroke="var(--ink-2)" stroke-width="1.5" stroke-dasharray="6 5"/></svg>One compartment</span>
-          <span><svg width="14" height="14" aria-hidden="true"><line x1="7" y1="1" x2="7" y2="13" stroke="var(--ink)" stroke-width="1.5"/><circle cx="7" cy="7" r="4" fill="var(--ink-2)" stroke="var(--surface)" stroke-width="1.5"/></svg>Label (mean ± SD)</span>
-        </div>
-        <div class="toolbar">
-          <label class="check"><input type="checkbox" id="show-1c" checked> One-compartment versions</label>
-          <div class="seg" role="group" aria-label="Vertical scale">
-            <button type="button" id="scale-log" aria-pressed="true">Log</button>
-            <button type="button" id="scale-lin" aria-pressed="false">Linear</button>
-          </div>
-        </div>
-      </div>
-      <div class="chart" id="chart-single"></div>
-    </div>
-    <div class="table-wrap">
-      <table aria-label="Single dose, both pills">
-        <thead><tr><th>One pill</th><th>Norethindrone label</th><th>Model</th><th>Levonorgestrel label</th><th>Model</th></tr></thead>
-        <tbody id="tbl-single"></tbody>
-      </table>
-    </div>
-  </section>
-
-  <section aria-labelledby="h-shbg">
-    <div class="section-head">
-      <h2 id="h-shbg">SHBG: why the combined pill builds up</h2>
-      <p class="say"><span class="tag">In plain words</span>The combined pill has two hormones, and one helps the other stick around. Its estrogen tells the liver to make more of a carrier protein, SHBG. Levonorgestrel rides on SHBG in the blood, and while it's held there the liver clears it more slowly. The minipill has no estrogen, so this never happens.</p>
-    </div>
-    <div class="chain" aria-label="Cause and effect chain">Estrogen (ethinyl estradiol) → liver makes more <b>SHBG</b> → more levonorgestrel held in the blood → cleared more slowly → levels build up over the pack</div>
-    <div class="explain">
-      <div class="step"><h3>What SHBG is</h3><p>Sex hormone–binding globulin: a protein made by the liver that carries sex hormones in the blood. Levonorgestrel binds it strongly; about half of the levonorgestrel in blood is on SHBG.</p></div>
-      <div class="step"><h3>What the estrogen does</h3><p>In the Alesse study, SHBG rose from 57 to 81 to 93 nmol/L on days 1, 6 and 21, about 60% higher by week 3. It levels off within about two weeks and drifts back down in the placebo week.</p></div>
-      <div class="step"><h3>What that does to levonorgestrel</h3><p>Over the same days, levonorgestrel's clearance fell almost by half (53.7 → 28.4 mL/h/kg), so levels on day 21 were about twice day 1's. That stored-up hormone is what carries the combined pill through a missed pill.</p></div>
-    </div>
-    <div class="panel">
-      <div class="legend">
-        <span><svg width="22" height="10" aria-hidden="true"><line x1="1" y1="5" x2="21" y2="5" stroke="var(--combo)" stroke-width="2.5" stroke-linecap="round"/></svg>SHBG in the model</span>
-        <span><svg width="14" height="14" aria-hidden="true"><line x1="7" y1="1" x2="7" y2="13" stroke="var(--ink)" stroke-width="1.5"/><circle cx="7" cy="7" r="4" fill="var(--surface)" stroke="var(--combo)" stroke-width="2"/></svg>Alesse measured (mean ± SD)</span>
-        <span><svg width="22" height="10" aria-hidden="true"><line x1="1" y1="5" x2="21" y2="5" stroke="var(--mini)" stroke-width="2.5" stroke-linecap="round"/></svg>Minipill: no estrogen, SHBG stays at baseline</span>
-      </div>
-      <div class="chart" id="chart-shbg"></div>
-    </div>
-    <p>How the model does it: while active pills are taken, SHBG rises toward a plateau (half-way in about 3 days) and falls back in the placebo week. Levonorgestrel's clearance is scaled by (57 ÷ SHBG)<sup>1.33</sup>. The SHBG curve is fitted to the three measured values, and the strength (1.33) to the measured day-6 and day-21 exposure. The model then gives a low point of 2.0 ng/mL before the next pill in week 3, against 1.9 measured, which wasn't used in the fit.</p>
-    <p class="callout">Caveat: the label shows that the unbound (free) levonorgestrel also rose and its unbound clearance fell, so the estrogen effect isn't only binding. In the model, SHBG stands for the whole effect. The model's week-3 peak is also low (4.9 vs. 6.0 ± 2.7 ng/mL), likely because the drug's volume of distribution also shrinks, which isn't modeled.</p>
-  </section>
-
-  <section aria-labelledby="h-month">
-    <div class="section-head">
-      <span class="bmi-badge" data-bmi-badge></span>
-      <h2 id="h-month">A month of pills</h2>
-      <p class="say"><span class="tag">In plain words</span>The minipill is taken every day with no break and its level looks the same each day. The combined pill's level climbs for three weeks, then drains during the placebo week.</p>
-      <p>The minipill: one pill daily for 28 days. The combined pill: 21 active pills, then 7 placebo. Open points are what Alesse measured on days 1, 6 and 21. The faint dashed line is the combined pill without SHBG, which falls well short by day 21.</p>
-    </div>
-    <div class="panel">
-      <div class="legend">
-        <span><svg width="22" height="10" aria-hidden="true"><line x1="1" y1="5" x2="21" y2="5" stroke="var(--mini)" stroke-width="2.5" stroke-linecap="round"/></svg>Norethindrone</span>
-        <span><svg width="22" height="10" aria-hidden="true"><line x1="1" y1="5" x2="21" y2="5" stroke="var(--combo)" stroke-width="2.5" stroke-linecap="round"/></svg>Levonorgestrel, with SHBG</span>
-        <span><svg width="22" height="10" aria-hidden="true"><line x1="1" y1="5" x2="21" y2="5" stroke="var(--combo)" stroke-width="1.5" stroke-dasharray="6 5" opacity="0.5"/></svg>Without SHBG</span>
-        <span><svg width="14" height="14" aria-hidden="true"><line x1="7" y1="1" x2="7" y2="13" stroke="var(--ink)" stroke-width="1.5"/><circle cx="7" cy="7" r="4" fill="var(--surface)" stroke="var(--combo)" stroke-width="2"/></svg>Alesse measured</span>
-        <span><svg width="16" height="12" aria-hidden="true"><rect x="1" y="1" width="14" height="10" rx="2" fill="var(--placebo)" stroke="var(--rule)"/></svg>Combined pill placebo week</span>
-      </div>
-      <div class="chart" id="chart-month"></div>
-    </div>
-  </section>
-
-  <section aria-labelledby="h-late">
-    <div class="section-head">
-      <span class="bmi-badge" data-bmi-badge></span>
+      <div class="head-row"><span class="kicker">The result</span><a class="bmi-badge" href="#body" data-bmi-badge title="Change weight and height"></a></div>
       <h2 id="h-late">When a pill is late</h2>
       <p class="say"><span class="tag">In plain words</span>Make the day-15 pill late for both and compare. Each line is shown as a share of that pill's own normal daily low (100%), so the two can be read on one scale.</p>
       <p>Pills on time until day 15; that pill is taken late (later pills stay on their usual time), skipped, or two pills are missed (the missed pill and the next one then taken together at +48 h, as CDC advises). CDC treats a minipill more than 3 h late as missed, but a combined pill needs no backup until 48 h.</p>
@@ -329,6 +290,129 @@ footer p { max-width: 80ch; }
     </div>
     <p class="summary" id="summary"></p>
     <p class="callout">At each pill's CDC limit the dips are similar: the minipill 3 h late dips 23%; the combined pill with one pill missed (under 48 h) dips 28%. This compares hormone levels only. The minipill also works by thickening cervical mucus, which isn't modeled.</p>
+  </section>
+
+  <section id="body" aria-labelledby="h-body">
+    <div class="section-head">
+      <div class="head-row"><span class="kicker">Your body size</span></div>
+      <h2 id="h-body">Body size</h2>
+      <p class="say"><span class="tag">In plain words</span>In a study of women taking Alesse, levonorgestrel stayed in the body about twice as long in women with obesity as in women of normal weight. Enter a weight and height and every chart below changes to match.</p>
+    </div>
+    <div class="panel">
+      <div class="body-inputs">
+        <div class="seg" role="group" aria-label="Units">
+          <button type="button" id="u-metric" aria-pressed="true">kg, cm</button>
+          <button type="button" id="u-us" aria-pressed="false">lb, ft in</button>
+        </div>
+        <label class="field"><span>Weight</span>
+          <span class="inputs"><input type="number" id="wt" inputmode="decimal" min="30" max="350" step="1" value="60"> <span id="wt-unit">kg</span></span>
+        </label>
+        <div class="field" id="ht-metric"><span>Height</span>
+          <span class="inputs"><input type="number" id="ht-cm" inputmode="decimal" min="120" max="220" step="1" value="166" aria-label="Height in centimetres"> cm</span>
+        </div>
+        <div class="field" id="ht-us" hidden><span>Height</span>
+          <span class="inputs"><input type="number" id="ht-ft" inputmode="numeric" min="4" max="7" step="1" value="5" aria-label="Height, feet"> ft <input type="number" id="ht-in" inputmode="decimal" min="0" max="11.5" step="0.5" value="5.5" aria-label="Height, inches"> in</span>
+        </div>
+        <label class="field"><span class="sr">Weight slider</span>
+          <input type="range" id="wt-range" min="35" max="160" step="1" value="60" aria-label="Weight in kilograms">
+        </label>
+      </div>
+      <div class="body-stats">
+        <div class="vrow"><span class="k">BMI</span><span class="n" id="b-bmi">–</span></div>
+        <div class="vrow"><span class="k">Clearance vs. normal BMI</span><span class="n" id="b-cl">–</span></div>
+        <div class="vrow"><span class="k">Levonorgestrel half-life (34 h at normal BMI)</span><span class="n" id="b-lng">–</span></div>
+        <div class="vrow"><span class="k">Norethindrone half-life (7.8 h normal; assumed)</span><span class="n" id="b-net">–</span></div>
+      </div>
+      <p class="summary" id="b-say"></p>
+    </div>
+    <div class="explain">
+      <div class="step"><h3>What was measured</h3><p>Edelman et al. (2009) gave Alesse to 10 women of normal BMI (mean 21.9) and 10 with obesity (mean 37.3). Levonorgestrel's half-life was 25.6 h vs. 52.1 h, with no difference in volume of distribution or SHBG. Same volume and twice the half-life means the body cleared it about half as fast.</p></div>
+      <div class="step"><h3>What the model does</h3><p>Clearance is normal up to BMI 21.9, falls smoothly to 49% at 37.3, and stays there above it (the heaviest women in the study looked like the rest of the obese group). Only the removal rate changes; absorption and volumes don't.</p></div>
+      <div class="step"><h3>What's assumed</h3><p>Only two groups were measured, so the in-between curve is a guess. <b>No one has measured this for norethindrone</b>; the minipill gets the same change as an untested assumption. The label studies are taken to be normal-BMI women.</p></div>
+    </div>
+    <p class="callout">What this model can and can't say: slower clearance means levels stay higher, so in the model a higher BMI makes a late pill dip <em>less</em> for both pills. Edelman's concern was different: obese women took about twice as long to reach steady levels at the start of each pack, and had a lower first-day peak (1.9 vs. 2.5 ng/mL, not statistically significant). Slower clearance alone can't produce a lower peak, so whatever caused it isn't in this model.</p>
+  </section>
+
+  <div class="part">
+    <div class="kicker">How it works</div>
+    <h2>Where these numbers come from</h2>
+    <p>Each hormone's model is fitted to its drug label: first one pill, then the estrogen effect (SHBG) that makes the combined pill build up, then a month of pills.</p>
+  </div>
+
+  <section id="single" aria-labelledby="h-single">
+    <div class="section-head">
+      <div class="head-row"><span class="kicker">How it works · 1</span><a class="bmi-badge" href="#body" data-bmi-badge title="Change weight and height"></a></div>
+      <h2 id="h-single">One pill each</h2>
+      <p class="say"><span class="tag">In plain words</span>Both rise fast. A day later, norethindrone is down to about 3% of its peak; levonorgestrel is still at about 12%, and still there two days later.</p>
+      <p>Both drugs in ng/mL after a single pill, with each label's measured peak (and norethindrone's 24 h level). The dashed lines are the one-compartment versions; both miss the label peak badly, which is why each drug has a second compartment.</p>
+    </div>
+    <div class="panel">
+      <div class="toolbar">
+        <div class="legend">
+          <span><svg width="22" height="10" aria-hidden="true"><line x1="1" y1="5" x2="21" y2="5" stroke="var(--mini)" stroke-width="2.5" stroke-linecap="round"/></svg>Norethindrone (minipill)</span>
+          <span><svg width="22" height="10" aria-hidden="true"><line x1="1" y1="5" x2="21" y2="5" stroke="var(--combo)" stroke-width="2.5" stroke-linecap="round"/></svg>Levonorgestrel (combined)</span>
+          <span><svg width="22" height="10" aria-hidden="true"><line x1="1" y1="5" x2="21" y2="5" stroke="var(--ink-2)" stroke-width="1.5" stroke-dasharray="6 5"/></svg>One compartment</span>
+          <span><svg width="14" height="14" aria-hidden="true"><line x1="7" y1="1" x2="7" y2="13" stroke="var(--ink)" stroke-width="1.5"/><circle cx="7" cy="7" r="4" fill="var(--ink-2)" stroke="var(--surface)" stroke-width="1.5"/></svg>Label (mean ± SD)</span>
+        </div>
+        <div class="toolbar">
+          <label class="check"><input type="checkbox" id="show-1c" checked> One-compartment versions</label>
+          <div class="seg" role="group" aria-label="Vertical scale">
+            <button type="button" id="scale-log" aria-pressed="true">Log</button>
+            <button type="button" id="scale-lin" aria-pressed="false">Linear</button>
+          </div>
+        </div>
+      </div>
+      <div class="chart" id="chart-single"></div>
+    </div>
+    <div class="table-wrap">
+      <table aria-label="Single dose, both pills">
+        <thead><tr><th>One pill</th><th>Norethindrone label</th><th>Model</th><th>Levonorgestrel label</th><th>Model</th></tr></thead>
+        <tbody id="tbl-single"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="shbg" aria-labelledby="h-shbg">
+    <div class="section-head">
+      <div class="head-row"><span class="kicker">How it works · 2</span></div>
+      <h2 id="h-shbg">SHBG: why the combined pill builds up</h2>
+      <p class="say"><span class="tag">In plain words</span>The combined pill has two hormones, and one helps the other stick around. Its estrogen tells the liver to make more of a carrier protein, SHBG. Levonorgestrel rides on SHBG in the blood, and while it's held there the liver clears it more slowly. The minipill has no estrogen, so this never happens.</p>
+    </div>
+    <div class="chain" aria-label="Cause and effect chain">Estrogen (ethinyl estradiol) → liver makes more <b>SHBG</b> → more levonorgestrel held in the blood → cleared more slowly → levels build up over the pack</div>
+    <div class="explain">
+      <div class="step"><h3>What SHBG is</h3><p>Sex hormone–binding globulin: a protein made by the liver that carries sex hormones in the blood. Levonorgestrel binds it strongly; about half of the levonorgestrel in blood is on SHBG.</p></div>
+      <div class="step"><h3>What the estrogen does</h3><p>In the Alesse study, SHBG rose from 57 to 81 to 93 nmol/L on days 1, 6 and 21, about 60% higher by week 3. It levels off within about two weeks and drifts back down in the placebo week.</p></div>
+      <div class="step"><h3>What that does to levonorgestrel</h3><p>Over the same days, levonorgestrel's clearance fell almost by half (53.7 → 28.4 mL/h/kg), so levels on day 21 were about twice day 1's. That stored-up hormone is what carries the combined pill through a missed pill.</p></div>
+    </div>
+    <div class="panel">
+      <div class="legend">
+        <span><svg width="22" height="10" aria-hidden="true"><line x1="1" y1="5" x2="21" y2="5" stroke="var(--combo)" stroke-width="2.5" stroke-linecap="round"/></svg>SHBG in the model</span>
+        <span><svg width="14" height="14" aria-hidden="true"><line x1="7" y1="1" x2="7" y2="13" stroke="var(--ink)" stroke-width="1.5"/><circle cx="7" cy="7" r="4" fill="var(--surface)" stroke="var(--combo)" stroke-width="2"/></svg>Alesse measured (mean ± SD)</span>
+        <span><svg width="22" height="10" aria-hidden="true"><line x1="1" y1="5" x2="21" y2="5" stroke="var(--mini)" stroke-width="2.5" stroke-linecap="round"/></svg>Minipill: no estrogen, SHBG stays at baseline</span>
+      </div>
+      <div class="chart" id="chart-shbg"></div>
+    </div>
+    <p>How the model does it: while active pills are taken, SHBG rises toward a plateau (half-way in about 3 days) and falls back in the placebo week. Levonorgestrel's clearance is scaled by (57 ÷ SHBG)<sup>1.33</sup>. The SHBG curve is fitted to the three measured values, and the strength (1.33) to the measured day-6 and day-21 exposure. The model then gives a low point of 2.0 ng/mL before the next pill in week 3, against 1.9 measured, which wasn't used in the fit.</p>
+    <p class="callout">Caveat: the label shows that the unbound (free) levonorgestrel also rose and its unbound clearance fell, so the estrogen effect isn't only binding. In the model, SHBG stands for the whole effect. The model's week-3 peak is also low (4.9 vs. 6.0 ± 2.7 ng/mL), likely because the drug's volume of distribution also shrinks, which isn't modeled.</p>
+  </section>
+
+  <section id="month" aria-labelledby="h-month">
+    <div class="section-head">
+      <div class="head-row"><span class="kicker">How it works · 3</span><a class="bmi-badge" href="#body" data-bmi-badge title="Change weight and height"></a></div>
+      <h2 id="h-month">A month of pills</h2>
+      <p class="say"><span class="tag">In plain words</span>The minipill is taken every day with no break and its level looks the same each day. The combined pill's level climbs for three weeks, then drains during the placebo week.</p>
+      <p>The minipill: one pill daily for 28 days. The combined pill: 21 active pills, then 7 placebo. Open points are what Alesse measured on days 1, 6 and 21. The faint dashed line is the combined pill without SHBG, which falls well short by day 21.</p>
+    </div>
+    <div class="panel">
+      <div class="legend">
+        <span><svg width="22" height="10" aria-hidden="true"><line x1="1" y1="5" x2="21" y2="5" stroke="var(--mini)" stroke-width="2.5" stroke-linecap="round"/></svg>Norethindrone</span>
+        <span><svg width="22" height="10" aria-hidden="true"><line x1="1" y1="5" x2="21" y2="5" stroke="var(--combo)" stroke-width="2.5" stroke-linecap="round"/></svg>Levonorgestrel, with SHBG</span>
+        <span><svg width="22" height="10" aria-hidden="true"><line x1="1" y1="5" x2="21" y2="5" stroke="var(--combo)" stroke-width="1.5" stroke-dasharray="6 5" opacity="0.5"/></svg>Without SHBG</span>
+        <span><svg width="14" height="14" aria-hidden="true"><line x1="7" y1="1" x2="7" y2="13" stroke="var(--ink)" stroke-width="1.5"/><circle cx="7" cy="7" r="4" fill="var(--surface)" stroke="var(--combo)" stroke-width="2"/></svg>Alesse measured</span>
+        <span><svg width="16" height="12" aria-hidden="true"><rect x="1" y="1" width="14" height="10" rx="2" fill="var(--placebo)" stroke="var(--rule)"/></svg>Combined pill placebo week</span>
+      </div>
+      <div class="chart" id="chart-month"></div>
+    </div>
   </section>
 
   <footer>
@@ -628,6 +712,7 @@ footer p { max-width: 80ch; }
       ? "At or below BMI 21.9 the model uses the label values unchanged."
       : `At BMI ${bmiNow.toFixed(1)} the model clears both hormones at <strong>${Math.round(100 * cl)}%</strong> of the normal rate${bmiNow >= G[G.length - 1] ? " (the most the study supports; it stays flat above BMI 37.3)" : ""}, so levels run higher and fall more slowly.`;
     document.querySelectorAll("[data-bmi-badge]").forEach((b) => { b.textContent = `BMI ${bmiNow.toFixed(1)}`; });
+    $("nav-bmi").textContent = `BMI ${bmiNow.toFixed(1)}`;
     drawSingle(); drawMonth(); drawLate();
   }
   function setUnits(m) {
@@ -658,5 +743,14 @@ footer p { max-width: 80ch; }
   new ResizeObserver(() => { cancelAnimationFrame(raf); raf = requestAnimationFrame(redraw); }).observe(document.querySelector("main"));
   redraw();
   updateBody(false);
+
+  const navLinks = [...document.querySelectorAll(".navlinks a")];
+  const seen = new Map();
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) seen.set(e.target.id, e.isIntersecting);
+    const current = navLinks.map((a) => a.hash.slice(1)).find((id) => seen.get(id));
+    navLinks.forEach((a) => a.setAttribute("aria-current", String(a.hash.slice(1) === current)));
+  }, { rootMargin: "-80px 0px -55% 0px" });
+  navLinks.forEach((a) => { const t = document.getElementById(a.hash.slice(1)); if (t) io.observe(t); });
 })();
 </script>
