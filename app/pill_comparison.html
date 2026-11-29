@@ -1,8 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Minipill vs. Combined Pill</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <style>
 /* Layout: one reading column; every chart puts both pills on one axis (blue = minipill, orange = combined pill) */
 :root {
@@ -179,6 +186,19 @@ a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 a.bmi-badge { text-decoration: none; }
 a.bmi-badge:hover { border-color: var(--ink-2); color: var(--ink); }
 
+/* equations */
+.eqs { display: grid; gap: 14px; }
+.eq-card { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 16px 18px; display: grid; gap: 8px; }
+.eq-card h3 { margin: 0; font-size: 16px; font-weight: 650; display: flex; align-items: baseline; gap: 10px; }
+.eq-card h3 .n { font-family: var(--font-data); font-size: 12px; color: var(--muted); font-weight: 500; }
+.eq-card p { font-size: 14.5px; color: var(--ink-2); }
+.eq-card .where { font-size: 13.5px; color: var(--muted); }
+.tex { overflow-x: auto; overflow-y: hidden; padding: 2px 0; font-family: var(--font-data); font-size: 13px; color: var(--ink); }
+.tex .katex-display { margin: 6px 0; }
+.tex .katex { font-size: 1.12em; }
+.params td:nth-child(2), .params th:nth-child(2) { text-align: left; font-family: var(--font-body); font-size: 14px; color: var(--ink-2); }
+.only-combo { font-family: var(--font-data); font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--combo); border: 1px solid currentColor; border-radius: 999px; padding: 1px 8px; }
+
 .body-inputs { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 20px; }
 [hidden] { display: none !important; }
 .field { display: grid; gap: 4px; }
@@ -210,6 +230,7 @@ footer p { max-width: 80ch; }
       <a href="#single">One pill</a>
       <a href="#shbg">SHBG</a>
       <a href="#month">A month</a>
+      <a href="#equations">Equations</a>
     </div>
     <a class="nav-bmi" href="#body" id="nav-bmi" title="Change weight and height">BMI 21.8</a>
   </div>
@@ -412,6 +433,68 @@ footer p { max-width: 80ch; }
         <span><svg width="16" height="12" aria-hidden="true"><rect x="1" y="1" width="14" height="10" rx="2" fill="var(--placebo)" stroke="var(--rule)"/></svg>Combined pill placebo week</span>
       </div>
       <div class="chart" id="chart-month"></div>
+    </div>
+  </section>
+
+  <section id="equations" aria-labelledby="h-eq">
+    <div class="section-head">
+      <div class="head-row"><span class="kicker">How it works · 4</span></div>
+      <h2 id="h-eq">The equations</h2>
+      <p class="say"><span class="tag">In plain words</span>Each pill drops a dose into the gut. From there the hormone is absorbed into the blood, moves in and out of the body's tissues, and is cleared. The equations below say how fast each of those happens; the computer steps through them hour by hour.</p>
+    </div>
+    <div class="eqs">
+      <div class="eq-card">
+        <h3><span class="n">1</span>A pill is absorbed from the gut</h3>
+        <div class="tex">\frac{dG}{dt} = -k_a\,G, \qquad G \;\to\; G + D \ \text{ at each pill}</div>
+        <p class="where">G = hormone still in the gut (mg), D = the dose in one pill, k<sub>a</sub> = absorption rate.</p>
+      </div>
+      <div class="eq-card">
+        <h3><span class="n">2</span>Blood and tissues (two compartments)</h3>
+        <div class="tex">\frac{dA_1}{dt} = F\,k_a\,G \;-\; (k_{10} + k_{12})\,A_1 \;+\; k_{21}\,A_2</div>
+        <div class="tex">\frac{dA_2}{dt} = k_{12}\,A_1 - k_{21}\,A_2, \qquad C = \frac{A_1}{V_1}</div>
+        <p class="where">A<sub>1</sub>, A<sub>2</sub> = hormone in the blood and in the tissues (mg); C = blood level; F = share of the dose that survives the first pass through the liver; k<sub>10</sub> = clearance from the blood; k<sub>12</sub>, k<sub>21</sub> = blood to tissues and back; V<sub>1</sub> = blood volume. With k<sub>12</sub> = k<sub>21</sub> = 0 this is the one-compartment model (dashed lines).</p>
+      </div>
+      <div class="eq-card">
+        <h3><span class="n">3</span>One pill, exactly, and many pills by adding them up</h3>
+        <div class="tex">C_1(t) = a_1 e^{-k_a t} + a_2 e^{-\alpha t} + a_3 e^{-\beta t}, \qquad t_{1/2} = \frac{\ln 2}{\beta}</div>
+        <div class="tex">C(t) = \sum_{\text{pills } i} C_1(t - t_i) \qquad \text{(no SHBG effect)}</div>
+        <p class="where">Solving equations 1–2 for one pill gives three exponentials: absorption (k<sub>a</sub>), a fast move into the tissues (α) and slow elimination (β), which sets the half-life. Without SHBG the model is linear, so a month of pills is just one curve per pill, added up.</p>
+      </div>
+      <div class="eq-card">
+        <h3><span class="n">4</span>SHBG slows the combined pill's clearance <span class="only-combo">combined pill only</span></h3>
+        <div class="tex">\frac{dS}{dt} = k_S\,(S_{\text{target}} - S), \qquad S_{\text{target}} = \begin{cases} S_{\max} & \text{within 24 h of an active pill} \\ S_0 & \text{otherwise} \end{cases}</div>
+        <div class="tex">k_{10}(t) = k_{10} \left( \frac{S_0}{S(t)} \right)^{\gamma}</div>
+        <p class="where">The estrogen pushes SHBG (S) toward its plateau; more SHBG means slower clearance, so levonorgestrel builds up over the pack. Clearance now changes over time, so these curves are simulated step by step instead of added up.</p>
+      </div>
+      <div class="eq-card">
+        <h3><span class="n">5</span>Body size</h3>
+        <div class="tex">\text{BMI} = \frac{\text{weight (kg)}}{\text{height (m)}^2}, \qquad f = \min\!\left(1,\ \max\!\left(0,\ \frac{\text{BMI} - 21.9}{37.3 - 21.9}\right)\right)</div>
+        <div class="tex">k_{10} \;\to\; k_{10} \times 0.491^{\,f}, \qquad 0.491 = \frac{25.6\ \text{h}}{52.1\ \text{h}}</div>
+        <p class="where">f = how far the BMI sits between the normal (21.9) and obese (37.3) groups of Edelman et al. (2009), held between 0 and 1. Their half-lives, 25.6 h vs. 52.1 h with the same volume, give the 0.491. Applied to norethindrone as an assumption.</p>
+      </div>
+      <div class="eq-card">
+        <h3><span class="n">6</span>The late-pill measure</h3>
+        <div class="tex">\text{level (\%)} = 100 \times \frac{C_{\text{late}}(t)}{C_{\text{usual low}}}</div>
+        <p class="where">C<sub>usual low</sub> = the level just before the day-15 pill when every pill is on time. Each pill is compared with its own usual low, so the two can share one scale.</p>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="params" aria-label="Model parameters">
+        <thead><tr><th>Symbol</th><th>Meaning</th><th>Norethindrone</th><th>Levonorgestrel</th></tr></thead>
+        <tbody>
+          <tr><td>D</td><td>dose</td><td>0.35 mg, every day</td><td>0.10 mg, 21 of 28 days</td></tr>
+          <tr><td>k<sub>a</sub></td><td>absorption rate</td><td>0.911 /h</td><td>0.8 /h (assumed)</td></tr>
+          <tr><td>F</td><td>bioavailability</td><td>0.65</td><td>1.0</td></tr>
+          <tr><td>V<sub>1</sub></td><td>blood volume</td><td>18.7 L</td><td>16.7 L</td></tr>
+          <tr><td>k<sub>10</sub></td><td>clearance rate</td><td>0.520 /h</td><td>0.170 /h</td></tr>
+          <tr><td>k<sub>12</sub>, k<sub>21</sub></td><td>to tissues, back</td><td>0.320, 0.155 /h</td><td>0.339, 0.066 /h</td></tr>
+          <tr><td>t<sub>1/2</sub></td><td>half-life</td><td>7.8 h</td><td>34.3 h</td></tr>
+          <tr><td>S<sub>0</sub>, S<sub>max</sub></td><td>SHBG baseline, plateau</td><td>–</td><td>57, 93.5 nmol/L</td></tr>
+          <tr><td>k<sub>S</sub></td><td>SHBG rate</td><td>–</td><td>0.214 /day (half-way in 3.2 days)</td></tr>
+          <tr><td>γ</td><td>SHBG strength</td><td>–</td><td>1.33</td></tr>
+          <tr><td colspan="4" class="note">At normal BMI. Values other than F and the dose are fitted to each drug's label (Alesse for levonorgestrel), not measured; see the README for how.</td></tr>
+        </tbody>
+      </table>
     </div>
   </section>
 
@@ -753,4 +836,12 @@ footer p { max-width: 80ch; }
   }, { rootMargin: "-80px 0px -55% 0px" });
   navLinks.forEach((a) => { const t = document.getElementById(a.hash.slice(1)); if (t) io.observe(t); });
 })();
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  if (!window.katex) return; // offline: the formulas stay as plain text
+  document.querySelectorAll(".tex").forEach((el) => {
+    try { window.katex.render(el.textContent, el, { displayMode: true, throwOnError: false }); } catch (e) { /* keep the text */ }
+  });
+});
 </script>

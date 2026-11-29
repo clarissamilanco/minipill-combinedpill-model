@@ -60,6 +60,7 @@ Open the [live app](https://clarissamilanco.github.io/minipill-combinedpill-mode
     - **One pill each:** both hormones after a single pill, with the label's measured values as dots (mean ± SD). Switch between **Log** and **Linear** scales, and tick **One-compartment versions** off to hide the simpler models that miss the label peaks.
     - **SHBG:** how the combined pill's estrogen raises SHBG over a pack, against the values measured in the Alesse study.
     - **A month of pills:** 28 days of each pill. The shaded band is the combined pill's placebo week; open circles are Alesse measurements; the faint dashed line is the combined pill without the SHBG effect.
+    - **The equations:** every equation the model uses, step by step (absorption, blood and tissues, the one-pill formula, SHBG, body size, the late-pill measure), with a table of each drug's parameter values.
 
 **Things to try**
 
