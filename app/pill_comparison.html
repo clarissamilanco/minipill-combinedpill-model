@@ -13,6 +13,7 @@
 <style>
 /* Layout: one reading column; every chart puts both pills on one axis (blue = minipill, orange = combined pill) */
 :root {
+  color-scheme: light;
   --bg: #fbf8f3;
   --surface: #fffdfa;
   --ink: #2e2b36;
@@ -31,18 +32,6 @@
   --combo-tint: rgb(229 115 63 / 0.09);
   --pill-mini: #8fb6ea;
   --pill-combo: #f1a37f;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --bg: #101216; --surface: #171a20; --ink: #eceef2; --ink-2: #b6bcc8; --muted: #858c9a;
-    --grid: #262a32; --rule: #333844; --mini: #3987e5; --combo: #d95926; --focus: #6da7ec; --placebo: #1d2027; --mini-tint: rgb(57 135 229 / 0.12); --combo-tint: rgb(217 89 38 / 0.13); --pill-mini: #3d6ea8; --pill-combo: #b25a34;
-  }
-}
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --bg: #101216; --surface: #171a20; --ink: #eceef2; --ink-2: #b6bcc8; --muted: #858c9a;
-  --grid: #262a32; --rule: #333844; --mini: #3987e5; --combo: #d95926; --focus: #6da7ec; --placebo: #1d2027; --mini-tint: rgb(57 135 229 / 0.12); --combo-tint: rgb(217 89 38 / 0.13); --pill-mini: #3d6ea8; --pill-combo: #b25a34;
 }
 
 * { box-sizing: border-box; }

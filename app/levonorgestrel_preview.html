@@ -11,6 +11,7 @@
 <style>
 /* Layout: one reading column, each chart a lab-figure panel with its legend above and readout below (matches norethindrone_preview.html) */
 :root {
+  color-scheme: light;
   --bg: #f6f7f9;
   --surface: #ffffff;
   --ink: #14171c;
@@ -25,20 +26,6 @@
   --placebo: #eef0f3;
   --font-body: "Figtree", "Segoe UI", system-ui, -apple-system, sans-serif;
   --font-data: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --bg: #101216; --surface: #171a20; --ink: #eceef2; --ink-2: #b6bcc8; --muted: #858c9a;
-    --grid: #262a32; --rule: #333844; --series-1: #3987e5; --series-2: #d95926; --baseline: #6b7280;
-    --focus: #6da7ec; --placebo: #1d2027;
-  }
-}
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --bg: #101216; --surface: #171a20; --ink: #eceef2; --ink-2: #b6bcc8; --muted: #858c9a;
-  --grid: #262a32; --rule: #333844; --series-1: #3987e5; --series-2: #d95926; --baseline: #6b7280;
-  --focus: #6da7ec; --placebo: #1d2027;
 }
 
 * { box-sizing: border-box; }
