@@ -803,8 +803,7 @@ footer p { max-width: 80ch; }
     const g = Math.min(Math.max((bmiNow - G[0]) / GSTEP, 0), G.length - 1);
     if (g >= G.length - 1) { gi = G.length - 1; gw = 0; } else { gi = Math.floor(g); gw = g - gi; }
     const cl = blend((i) => MODEL.factors[i]);
-    const cat = bmiNow < 18.5 ? "underweight" : bmiNow < 25 ? "normal" : bmiNow < 30 ? "overweight" : "obese";
-    $("b-bmi").innerHTML = `${bmiNow.toFixed(1)} <small>${cat}</small>`;
+    $("b-bmi").textContent = bmiNow.toFixed(1);
     $("b-cl").innerHTML = `${Math.round(100 * cl)}%`;
     $("b-lng").innerHTML = `${halfLife("lng2").toFixed(0)} <small>h</small>`;
     $("b-net").innerHTML = `${halfLife("net2").toFixed(1)} <small>h</small>`;
