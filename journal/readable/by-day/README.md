@@ -13,5 +13,5 @@ One file per day of each Claude Code session, newest last. Made by `scripts/spli
 | 2026-11-20 | [2026-11-20_63daeb1d.md](2026-11-20_63daeb1d.md) | `63daeb1d` | 21 |
 | 2026-11-26 | [2026-11-26_63daeb1d.md](2026-11-26_63daeb1d.md) | `63daeb1d` | 4 |
 | 2026-11-29 | [2026-11-29_63daeb1d.md](2026-11-29_63daeb1d.md) | `63daeb1d` | 11 |
-| 2026-11-30 | [2026-11-30_63daeb1d.md](2026-11-30_63daeb1d.md) | `63daeb1d` | 11 |
+| 2026-11-30 | [2026-11-30_63daeb1d.md](2026-11-30_63daeb1d.md) | `63daeb1d` | 12 |
 | 2026-12-01 | [2026-12-01_63daeb1d.md](2026-12-01_63daeb1d.md) | `63daeb1d` | 1 |
