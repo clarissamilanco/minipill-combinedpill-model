@@ -272,7 +272,7 @@ footer p { max-width: 80ch; }
         </div>
       </div>
     </div>
-    <p class="hero-note">How far each pill's hormone falls below its own usual daily low, at normal BMI. <a class="cta" href="#late">Try it yourself ↓</a></p>
+    <p class="hero-note">How far each pill's hormone falls below its own usual daily low. <a class="cta" href="#late">Try it yourself ↓</a></p>
   </header>
 
   <section class="plain" aria-labelledby="h-plain">
@@ -280,7 +280,7 @@ footer p { max-width: 80ch; }
     <ul>
       <li>Both hormones peak an hour or two after the pill. <b>Norethindrone (the minipill's hormone) is half gone in about 8 hours; levonorgestrel (the combined pill's) in about a day and a half.</b></li>
       <li>The combined pill's estrogen also makes the body produce more <b>SHBG</b>, a protein that holds onto levonorgestrel and slows its removal. So its levels build up to about twice as high by week 3.</li>
-      <li>At normal BMI, a pill 3 hours late: the minipill dips <b>23%</b> below its usual low, the combined pill about <b>4%</b>. A whole pill missed: <b>88%</b> vs. <b>28%</b>.</li>
+      <li>A pill 3 hours late: the minipill dips <b>23%</b> below its usual low, the combined pill about <b>4%</b>. A whole pill missed: <b>88%</b> vs. <b>28%</b>.</li>
       <li>Each pill's CDC limit lands at a similar dip: the minipill at 3 hours late dips 23%; the combined pill with one pill missed (still under CDC's 48-hour limit) dips 28%. Past 48 hours (two pills missed) it dips 49%.</li>
     </ul>
   </section>
@@ -803,7 +803,8 @@ footer p { max-width: 80ch; }
     const g = Math.min(Math.max((bmiNow - G[0]) / GSTEP, 0), G.length - 1);
     if (g >= G.length - 1) { gi = G.length - 1; gw = 0; } else { gi = Math.floor(g); gw = g - gi; }
     const cl = blend((i) => MODEL.factors[i]);
-    $("b-bmi").textContent = bmiNow.toFixed(1);
+    const cat = bmiNow < 18.5 ? "underweight" : bmiNow < 25 ? "normal" : bmiNow < 30 ? "overweight" : "obese";
+    $("b-bmi").innerHTML = `${bmiNow.toFixed(1)} <small>${cat}</small>`;
     $("b-cl").innerHTML = `${Math.round(100 * cl)}%`;
     $("b-lng").innerHTML = `${halfLife("lng2").toFixed(0)} <small>h</small>`;
     $("b-net").innerHTML = `${halfLife("net2").toFixed(1)} <small>h</small>`;
