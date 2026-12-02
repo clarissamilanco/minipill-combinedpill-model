@@ -108,6 +108,15 @@ SHBG moves toward `s_max` while estrogen is on (24 h after each active pill) and
 
 ## 5. Body size: `clearance_factor_for_bmi` and `with_clearance_scaled`
 
+**Quick summary**
+
+| Function | File | In | Out | What it does |
+| --- | --- | --- | --- | --- |
+| `clearance_factor_for_bmi(bmi)` | params.py | BMI (number, list or array) | clearance multiplier (×1 to ×0.491) | `frac` = where the BMI sits between 21.9 and 37.3, clipped to 0–1; returns 0.491 ** frac |
+| `Drug.with_clearance_scaled(factor)` | pk.py | multiplier > 0 | a new `Drug` | copies the frozen `Drug` with `k10 × factor`; volumes and absorption unchanged; error if factor ≤ 0 |
+
+Used together: `LEVONORGESTREL.with_clearance_scaled(clearance_factor_for_bmi(bmi))`.
+
 Body size changes only clearance. Edelman 2009 measured levonorgestrel's half-life at 25.6 h (normal BMI, 21.9) vs. 52.1 h (obese, 37.3) with the same volume; same volume and twice the half-life gives clearance × 25.6 / 52.1 = **0.491**.
 
 **`clearance_factor_for_bmi(bmi)`** (params.py) turns a BMI into a clearance multiplier:
@@ -172,6 +181,21 @@ Tricks: fit in log space (`np.exp(log_params)`) so values stay positive; start f
 | `with_clearance_scaled` | pk.py | yes | no | applies each grid BMI |
 | `clearance_L_per_h` | pk.py | yes | levonorgestrel AUC; printed | no |
 | `blend`, `updateBody` | pill_comparison.html | headless Chrome check | no | the BMI input |
+
+**What each one does**
+
+| Function | In | Out | What it does |
+| --- | --- | --- | --- |
+| `simulate` | `drug`, `dose_times` (h), `dose_mg`, `t_eval`, optional `shbg` | `SimResult` (`.conc`, `.central`, `.shbg`, …) | Solves the equations between pills (LSODA), adds each pill to the gut, carries the state forward; any schedule, with or without SHBG |
+| `exact_single_dose` | `drug`, `dose_mg`, `t` | concentration (mg/L) | Exact one-pill curve, 1 or 2 compartments: sum of three exponentials from M's eigenvalues |
+| `single_dose_terms` | `drug`, `dose_mg` | rates (ka, α, β) and amplitudes (a) | The first half of `exact_single_dose`: the pieces of the formula, not yet summed |
+| `bateman` | `drug`, `dose_mg`, `t` | concentration (mg/L) | Textbook one-compartment formula; only used to check the other two |
+| `SHBGEffect` | `s0`, `s_max`, `k_per_h`, `gamma` | settings for `simulate` | Holds the estrogen effect; `clearance_factor(S)` = (s0/S)^gamma multiplies `k10` |
+| `clearance_factor_for_bmi` | BMI (number, list or array) | multiplier, ×1 to ×0.491 | 0.491 ** frac, with frac = where the BMI sits between 21.9 and 37.3, clipped to 0–1 |
+| `with_clearance_scaled` | `factor` > 0 | a new `Drug` | Copy of the frozen `Drug` with `k10 × factor`; volumes and absorption unchanged |
+| `clearance_L_per_h` | (a `Drug` property) | clearance (L/h) | `k10 × V_L`, calculated when read |
+| `blend` | `f`, a function of a grid index | a blended value or curve | (1 − gw)·f(gi) + gw·f(gi + 1): mixes the two grid BMIs nearest the one entered |
+| `updateBody` | (reads the page inputs) | nothing; updates the page | Works out BMI, finds `gi` and `gw`, fills the tiles, redraws the charts |
 
 ## 8. Test yourself
 
